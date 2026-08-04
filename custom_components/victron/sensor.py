@@ -186,9 +186,13 @@ class VictronSensor(CoordinatorEntity, SensorEntity):
                             data
                         ).name.split("_DUPLICATE")[0]
                     else:
-                        self._attr_native_value = "NONDECODABLE"
-                        _LOGGER.error(
-                            "The reported value %s for entity %s isn't a decodable value. Please report this error to the integrations maintainer",
+                        # Values outside the enum (e.g. 65535/0xFFFF sentinel,
+                        # 12339, 0) mean "no data" for this register: expose
+                        # them as unknown instead of spamming the log with
+                        # errors on every coordinator refresh (issue #430).
+                        self._attr_native_value = None
+                        _LOGGER.debug(
+                            "Undecodable value %s for entity %s, treating as unknown",
                             data,
                             self._attr_name,
                         )
