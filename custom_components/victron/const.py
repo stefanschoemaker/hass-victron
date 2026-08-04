@@ -163,6 +163,15 @@ class RegisterInfo:
         """Initialize the register info."""
         self.register = register
         self.dataType = dataType
+        if isinstance(unit, EntityType):
+            # An EntityType passed positionally into the unit slot would
+            # become a non-serializable unit_of_measurement, which crashes
+            # the websocket entity listing and aborts every recorder
+            # statistics run (issue #444). Recover it as the entityType.
+            entityType = unit
+            unit = None
+        elif not isinstance(unit, str):
+            unit = None
         self.unit = (
             unit
             if not isinstance(entityType, TextReadEntityType)
