@@ -57,7 +57,7 @@ Since having multiple library version requirements might cause the built-in 3.1.
 This could cause issues if you are using specific configuration options of the built-in modbus integration that weren't working with pymodbus 3.0.2 and were fixed in 3.1.1
 
 ## Manual
-1. Clone the repository to your machine running home assistant: `git clone https://github.com/sfstar/hass-victron.git`
+1. Clone the repository to your machine running home assistant: `git clone https://github.com/stefanschoemaker/hass-victron.git`
 2. Create the custom_components folder in your home assistant home folder if it doesn't exist: `mkdir homeassitant/custom_components`
 3. Copy the custom_components/victron folder (from step 1.) into the homeassistant/custom_components folder on your machine: `cp custom_components/victron homeassitant/custom_components`
 4. Restart home assistant
@@ -70,7 +70,7 @@ This could cause issues if you are using specific configuration options of the b
 
 ### Default
 1. Add the integration through this link:
-[![Open your Home Assistant instance and open a repository inside the Home Assistant Community Store.](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=sfstar&repository=hass-victron&category=integration)
+[![Open your Home Assistant instance and open a repository inside the Home Assistant Community Store.](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=stefanschoemaker&repository=hass-victron&category=integration)
 3. Restart home assistant
 4. Setup integration via the integration page.
 
